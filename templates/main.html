@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .done{
+            text-decoration:line-through;
+            color:green;
+        }
+        input{
+            border:2px solid pink;
+        }
+        button{
+            border: 2px solid pink;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body class="text-center bg-black text-orange-500 ">
+    <h1 class="bg-zinc-500 text-orange-500 text-2xl p-4 text-center font-bold">Todo App</h1>
+    <form action="{% url "addtodo" %}" class="p-6" method="post">
+       {% csrf_token %}
+        <input class="p-3 text-orange-500 font-bold bg-black" type="text" placeholder="Add Todo" name="title">
+        <button type="submit">Enter Todo</button>
+    </form>
+    <ul class="p-4">
+        {% for todo in todos%}
+        <li class="flex justify-between text-center mx-16">
+           <a href="{% url "donetodo" todo.id %}" class="{% if todo.done %}done{% endif %}">{{todo.title}}</a>
+            <a href="{% url "deltodo" todo.id %}">X</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
